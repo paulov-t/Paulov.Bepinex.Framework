@@ -1,15 +1,21 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 
 namespace Paulov.Bepinex.Framework;
 
-[BepInPlugin("Paulov.Bepinex.Framework", "Paulov.Bepinex.Framework", "2025.5.2")]
-public class Plugin : BaseUnityPlugin
+[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+public class Plugin : BasePlugin
 {
-    internal static new ManualLogSource Logger;
+    public const string PluginGuid = "Paulov.Bepinex.Framework";
+    public const string PluginName = "Paulov.Bepinex.Framework";
+    public const string PluginVersion = "2027.0.0.1";
 
-    private void Awake()
+    internal static ManualLogSource Logger;
+
+    public override void Load()
     {
-        Logger = base.Logger;
+        Logger = Log;
+        Logger.LogInfo($"{PluginName} {PluginVersion} loaded on IL2CPP");
     }
 }

@@ -5,6 +5,10 @@ using System.Reflection;
 
 namespace Paulov.Bepinex.Framework.Patches
 {
+    /// <summary>
+    /// Base patch that discovers the prefix/postfix/transpiler/finalizer/ILManipulator
+    /// methods by convention on the derived type.
+    /// </summary>
     public abstract class NullPaulovHarmonyPatch : IPaulovHarmonyPatch
     {
         public virtual IEnumerable<MethodBase> GetMethodsToPatch()
@@ -39,16 +43,18 @@ namespace Paulov.Bepinex.Framework.Patches
         {
             if (GetType() == typeof(NullPaulovHarmonyPatch))
                 throw new InvalidOperationException("This method should only be called from a derived type.");
+
             MethodInfo method = GetType().GetMethod(methodName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             return method == null ? null : new HarmonyMethod(method);
         }
 
-        private string HarmonyNameFromMethodName(string methodName)
+        private static string HarmonyNameFromMethodName(string methodName)
         {
             const string prefixToTrim = "Get";
             if (!methodName.StartsWith(prefixToTrim, StringComparison.InvariantCultureIgnoreCase))
                 throw new InvalidOperationException("Method name must start with 'Get'.");
-            return methodName.Replace("Get", "");
+
+            return methodName[prefixToTrim.Length..];
         }
     }
 }
